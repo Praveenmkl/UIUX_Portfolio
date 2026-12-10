@@ -1,12 +1,16 @@
 import { resolveAssetByKeyword } from "../../utils/assets.js";
+import portraitImg from "../../assets/praveen kalansooriya3.png";
 import AboutToolIcon from "./AboutToolIcon.jsx";
 import EducationCrest from "./EducationCrest.jsx";
 import "./About.css";
 
 const ABOUT_CONTENT = {
+
+  lead: "Bridging design and technology to create meaningful digital experiences.",
   overview: [
-    "I am a Bachelor of Information and Communication Technology (BICT) undergraduate with a strong passion for UI/UX design. I focus on creating clean, intuitive, and user-centered digital experiences that balance aesthetics with functionality.",
-    "With a background in full-stack development and graphic design, I bring both creative thinking and technical understanding to my design process. I am continuously improving my skills in user research, interface design, and prototyping to create meaningful digital experiences.",
+    "I’m Praveen, a Bachelor of Information and Communication Technology (BICT) undergraduate with a passion for UI/UX design and front-end development. I focus on creating intuitive, accessible, and visually refined digital experiences that address real user needs.",
+    "With a background in full-stack development and graphic design, I combine creative thinking with technical knowledge to design solutions that are both user-centred and technically feasible.",
+    "I’m continuously developing my skills in user research, interaction design, design systems, and prototyping. Currently, I’m seeking an internship opportunity where I can contribute to real-world projects, collaborate with experienced professionals, and grow as a UI/UX Engineer.",
   ],
   skills: [
     "Mobile App UI",
@@ -66,15 +70,31 @@ export default function About() {
 
       <div className="about-stack">
         <section className="about-block" aria-labelledby="about-overview-title">
-          <h2 id="about-overview-title" className="about-heading">
-            Overview
-          </h2>
-          <div className="about-overview-copy">
-            {ABOUT_CONTENT.overview.map((paragraph) => (
-              <p key={paragraph} className="about-paragraph">
-                {paragraph}
-              </p>
-            ))}
+          <div className="about-intro">
+            <figure className="about-portrait">
+              <img
+                src={portraitImg}
+                alt="Portrait of Praveen Kalansooriya, UI/UX designer, smiling with arms crossed"
+                className="about-portrait-img"
+                width="1122"
+                height="1402"
+              />
+            </figure>
+
+            <div className="about-intro-copy">
+              <span className="about-eyebrow">{ABOUT_CONTENT.eyebrow}</span>
+              <h2 id="about-overview-title" className="about-heading about-heading--lead">
+                About Me
+              </h2>
+              <p className="about-lead">{ABOUT_CONTENT.lead}</p>
+              <div className="about-overview-copy">
+                {ABOUT_CONTENT.overview.map((paragraph) => (
+                  <p key={paragraph} className="about-paragraph">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
