@@ -1,5 +1,5 @@
 import { resolveAssetByKeyword } from "../../utils/assets.js";
-import portraitImg from "../../assets/praveen kalansooriya3.png";
+import portraitImg from "../../assets/portrait.webp";
 import AboutToolIcon from "./AboutToolIcon.jsx";
 import EducationCrest from "./EducationCrest.jsx";
 import "./About.css";
