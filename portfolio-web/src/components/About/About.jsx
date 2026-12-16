@@ -1,5 +1,4 @@
 import { resolveAssetByKeyword } from "../../utils/assets.js";
-import portraitImg from "../../assets/portrait.webp";
 import AboutToolIcon from "./AboutToolIcon.jsx";
 import EducationCrest from "./EducationCrest.jsx";
 import "./About.css";
@@ -71,18 +70,7 @@ export default function About() {
       <div className="about-stack">
         <section className="about-block" aria-labelledby="about-overview-title">
           <div className="about-intro">
-            <figure className="about-portrait">
-              <img
-                src={portraitImg}
-                alt="Portrait of Praveen Kalansooriya, UI/UX designer, smiling with arms crossed"
-                className="about-portrait-img"
-                width="1122"
-                height="1402"
-              />
-            </figure>
-
             <div className="about-intro-copy">
-              <span className="about-eyebrow">{ABOUT_CONTENT.eyebrow}</span>
               <h2 id="about-overview-title" className="about-heading about-heading--lead">
                 About Me
               </h2>
