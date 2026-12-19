@@ -13,8 +13,8 @@ export const WORK_PROJECTS = [
     id: "wadakaru-home-services",
     title: "වැඩකරු.lk – Home Services Booking App",
     subtitle: "Connecting homeowners with trusted local service professionals",
-    category: "UI Designs",
-    categories: ["UI Designs"],
+    category: "UX Case Studies",
+    categories: ["UX Case Studies"],
     thumbnail: wadakaruThumbnail,
     thumbnailAlt:
       "වැඩකරු.lk mobile app interface showcase with location-based service discovery, technician profile, and onboarding screens",

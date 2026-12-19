@@ -31,9 +31,17 @@ const RESUME_CTA = {
  */
 export default function Navbar({ activeHref: controlledHref, onNavigate }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [internalHref, setInternalHref] = useState(APP_ROUTES.HOME);
   const activeHref = controlledHref ?? internalHref;
   const navRef = useRef(null);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 12);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -76,7 +84,7 @@ export default function Navbar({ activeHref: controlledHref, onNavigate }) {
       <div className="shell">
         <nav
           ref={navRef}
-          className={`nav-pill${isMenuOpen ? " is-open" : ""}`}
+          className={`nav-pill${isMenuOpen ? " is-open" : ""}${isScrolled ? " is-scrolled" : ""}`}
           aria-label="Primary navigation"
         >
           <a

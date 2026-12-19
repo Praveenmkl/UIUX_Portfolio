@@ -1,6 +1,6 @@
 .particle-stage {
   position: relative;
-  width: clamp(280px, min(32vw, 60vh), 500px);
+  width: min(100%, clamp(240px, min(27vw, 54vh), 420px));
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;

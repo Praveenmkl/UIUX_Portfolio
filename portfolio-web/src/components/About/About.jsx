@@ -5,19 +5,18 @@ import "./About.css";
 
 const ABOUT_CONTENT = {
 
-  lead: "Bridging design and technology to create meaningful digital experiences.",
+  lead: "Designing thoughtful digital experiences.",
   overview: [
-    "I’m Praveen, a Bachelor of Information and Communication Technology (BICT) undergraduate with a passion for UI/UX design and front-end development. I focus on creating intuitive, accessible, and visually refined digital experiences that address real user needs.",
-    "With a background in full-stack development and graphic design, I combine creative thinking with technical knowledge to design solutions that are both user-centred and technically feasible.",
-    "I’m continuously developing my skills in user research, interaction design, design systems, and prototyping. Currently, I’m seeking an internship opportunity where I can contribute to real-world projects, collaborate with experienced professionals, and grow as a UI/UX Engineer.",
+    "I'm Praveen, a UI/UX designer with a background in software engineering and a passion for creating intuitive, meaningful digital experiences.",
+    "With experience in full-stack development and graphic design, I bring both creative thinking and technical understanding to the design process. I focus on building user-centered interfaces that are visually refined, accessible, and practical to implement.",
+    "I'm continuously developing my expertise in user research, interaction design, and design systems, with the goal of creating digital products that solve real problems.",
   ],
   skills: [
-    "Mobile App UI",
-    "Web Product Design",
+    "UI/UX Design",
+    "Product Design",
     "Design Systems",
-    "Interactive Prototyping",
-    "UX Research & Flows",
-    "Wireframing",
+    "User Research & User Flows",
+    "Wireframing & Prototyping",
   ],
   tools: [
     {
@@ -41,6 +40,9 @@ const ABOUT_CONTENT = {
       icon: resolveAssetByKeyword("framer"),
     },
   ],
+  developmentTools: [
+    "React", "Next.js", "JavaScript", "HTML5", "CSS3", "Node.js",
+  ],
   education: [
     {
       degree: "Bachelor of Information and Communication Technology",
@@ -50,6 +52,25 @@ const ABOUT_CONTENT = {
         resolveAssetByKeyword("kelaniya") || resolveAssetByKeyword("uok"),
     },
   ],
+};
+
+const DEVICON_CLASS = {
+  "JavaScript": "devicon-javascript-plain colored",
+  "Node.js": "devicon-nodejs-plain-wordmark colored",
+  "Express.js": "devicon-express-original colored",
+  "MongoDB": "devicon-mongodb-plain colored",
+  "MySQL": "devicon-mysql-plain-wordmark colored",
+  "HTML5": "devicon-html5-plain-wordmark colored",
+  "CSS3": "devicon-css3-plain-wordmark colored",
+  "Postman": "devicon-postman-plain colored",
+  "Git": "devicon-git-plain colored",
+  "Java": "devicon-java-plain-wordmark colored",
+};
+const DEVICON_IMAGE = {
+  "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+  "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+  "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+  "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
 };
 
 /**
@@ -115,6 +136,27 @@ export default function About() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="about-block" aria-labelledby="about-devtools-title">
+          <h2 id="about-devtools-title" className="about-heading">
+            Development Stack
+          </h2>
+          <div className="about-devtools-content">
+            <p className="about-devtools-intro">
+              My software engineering background helps me understand how design decisions translate into real products, enabling effective collaboration between design and development.
+            </p>
+            <ul className="about-devtools-grid">
+              {ABOUT_CONTENT.developmentTools.map((tool) => (
+                <li className="about-devtool" key={tool}>
+                  <span className="about-devtool-icon" aria-hidden="true">
+                    {DEVICON_IMAGE[tool] ? <img src={DEVICON_IMAGE[tool]} alt="" /> : <i className={tool === "React" ? "devicon-react-original colored" : tool === "Next.js" ? "devicon-nextjs-plain colored" : DEVICON_CLASS[tool]} />}
+                  </span>
+                  <span>{tool}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section

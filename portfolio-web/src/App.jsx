@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar/Navbar.jsx";
 import Hero from "./components/Hero/Hero.jsx";
 import About from "./components/About/About.jsx";
@@ -7,6 +7,7 @@ import WorkDetail from "./components/Work/WorkDetail.jsx";
 import Articles from "./components/Articles/Articles.jsx";
 import Contact from "./components/Contact/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
+import Preloader from "./components/Preloader/Preloader.jsx";
 import {
   APP_ROUTES,
   extractWorkProjectId,
@@ -25,6 +26,10 @@ const ROUTE_TITLES = {
  * Root portfolio shell switching page views across all top-level and project showcase routes.
  */
 export default function App() {
+  const [showPreloader, setShowPreloader] = useState(true);
+  const finishPreloader = useCallback(() => {
+    setShowPreloader(false);
+  }, []);
   const resolveRouteTitle = useCallback((path) => {
     const projectId = extractWorkProjectId(path);
     if (!projectId) {
@@ -63,6 +68,7 @@ export default function App() {
 
   return (
     <div className="app-layout">
+      {showPreloader && <Preloader onComplete={finishPreloader} />}
       <Navbar activeHref={navActiveHref} onNavigate={navigate} />
       <main className="app-main">{activeView}</main>
       <Footer />

@@ -493,13 +493,6 @@ export default function PowerFitDetail({ onRouteClick }) {
 
             <div className="pf-conclusion-actions">
               <a
-                href={APP_ROUTES.CONTACT}
-                className="btn-pill pf-conclusion-cta"
-                onClick={(event) => onRouteClick(event, APP_ROUTES.CONTACT)}
-              >
-                Let’s Talk
-              </a>
-              <a
                 href={APP_ROUTES.WORK}
                 className="work-detail-back"
                 onClick={(event) => onRouteClick(event, APP_ROUTES.WORK)}
