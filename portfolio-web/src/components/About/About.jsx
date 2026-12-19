@@ -81,10 +81,6 @@ const DEVICON_IMAGE = {
   "Node.js": nodeIcon,
   "Express.js": expressIcon,
   "Next.js": nextIcon,
-  "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
-  "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
-  "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-  "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
 };
 
 /**
@@ -164,7 +160,7 @@ export default function About() {
               {ABOUT_CONTENT.developmentTools.map((tool) => (
                 <li className="about-devtool" key={tool}>
                   <span className="about-devtool-icon" aria-hidden="true">
-                    {DEVICON_IMAGE[tool] ? <img src={DEVICON_IMAGE[tool]} alt="" /> : <i className={tool === "React" ? "devicon-react-original colored" : tool === "Next.js" ? "devicon-nextjs-plain colored" : DEVICON_CLASS[tool]} />}
+                    {DEVICON_IMAGE[tool] ? <img className={tool === "HTML5" || tool === "CSS3" ? "about-devtool-image about-devtool-image--code" : "about-devtool-image"} src={DEVICON_IMAGE[tool]} alt="" /> : <i className={tool === "React" ? "devicon-react-original colored about-devtool-react" : tool === "Next.js" ? "devicon-nextjs-plain colored" : DEVICON_CLASS[tool]} />}
                   </span>
                   <span>{tool}</span>
                 </li>
