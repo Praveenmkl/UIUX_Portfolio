@@ -160,7 +160,7 @@ export default function About() {
               {ABOUT_CONTENT.developmentTools.map((tool) => (
                 <li className="about-devtool" key={tool}>
                   <span className="about-devtool-icon" aria-hidden="true">
-                    {DEVICON_IMAGE[tool] ? <img className={tool === "HTML5" || tool === "CSS3" ? "about-devtool-image about-devtool-image--code" : "about-devtool-image"} src={DEVICON_IMAGE[tool]} alt="" /> : <i className={tool === "React" ? "devicon-react-original colored about-devtool-react" : tool === "Next.js" ? "devicon-nextjs-plain colored" : DEVICON_CLASS[tool]} />}
+                    {DEVICON_IMAGE[tool] ? <img className={`${tool === "HTML5" || tool === "CSS3" ? "about-devtool-image about-devtool-image--code" : "about-devtool-image"}${tool === "HTML5" || tool === "CSS3" ? " about-devtool-image--raised" : ""}`} src={DEVICON_IMAGE[tool]} alt="" /> : <i className={tool === "React" ? "devicon-react-original colored about-devtool-react" : tool === "Next.js" ? "devicon-nextjs-plain colored" : DEVICON_CLASS[tool]} />}
                   </span>
                   <span>{tool}</span>
                 </li>

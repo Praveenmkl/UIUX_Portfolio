@@ -6,7 +6,7 @@ import WorkFilters from "./WorkFilters.jsx";
 import "./Work.css";
 
 const WORK_FILTERS = ["All", "UI Designs", "UX Case Studies"];
-const DEFAULT_WORK_FILTER = "UI Designs";
+const DEFAULT_WORK_FILTER = "All";
 
 export const WORK_PROJECTS = [
   {
