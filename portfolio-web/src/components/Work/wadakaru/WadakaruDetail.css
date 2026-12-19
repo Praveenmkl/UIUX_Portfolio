@@ -9,3 +9,37 @@
 @media(max-width:900px){.wad-journey{grid-template-columns:repeat(3,1fr)}.wad-screens{grid-template-columns:repeat(3,1fr)}.wad-process{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.wad-two,.wad-persona,.wad-decisions>article,.wad-test{grid-template-columns:1fr}.wad-meta{grid-template-columns:repeat(2,1fr)}.wad-journey,.wad-screens,.wad-process,.wad-next{grid-template-columns:repeat(2,1fr)}.wad-flow{grid-template-columns:1fr}.wad-persona>img{min-height:280px;max-height:360px}.wad-decisions img{max-height:440px}.wad-swatches{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:390px){.wad-journey,.wad-next{grid-template-columns:1fr}}
+
+@media(max-width:640px){
+  .wad-ux{width:100%;padding-inline:clamp(18px,5vw,28px)}
+  .wad-hero{padding-bottom:34px}
+  .wad-hero h1{font-size:clamp(1.8rem,8vw,2.5rem);line-height:1.12}
+  .wad-cover{border-radius:14px}
+  .wad-section{padding:34px 0}
+  .wad-two{grid-template-columns:minmax(0,1fr);gap:16px}
+  .wad-cards,.wad-journey,.wad-next{grid-template-columns:minmax(0,1fr);gap:12px}
+  .wad-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wad-process>div{padding:16px 8px}
+  .wad-persona{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px;border-radius:16px}
+  .wad-persona>img{height:280px;min-height:0;object-position:center 28%}
+  .wad-persona>div{padding:12px 8px}
+  .wad-persona blockquote{font-size:1.1rem}
+  .wad-flow{grid-template-columns:minmax(0,1fr);gap:10px;margin:20px 0}
+  .wad-flow div{padding:13px}
+  .wad-screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin:22px 0}
+  .wad-screen-frame{border-width:4px;border-radius:18px}
+  .wad-screens h3{font-size:.85rem}
+  .wad-screens p{font-size:.78rem;line-height:1.5}
+  .wad-decisions>article{grid-template-columns:minmax(0,1fr);gap:18px;margin:38px 0}
+  .wad-decisions img{height:min(112vw,430px);max-height:none;width:auto}
+  .wad-swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wad-swatches div{height:76px;padding:9px;font-size:.8rem}
+  .wad-test{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
+  .wad-footer{padding:34px 0}
+}
+
+@media(max-width:380px){
+  .wad-screens{grid-template-columns:minmax(0,1fr);max-width:280px;margin-inline:auto}
+  .wad-process{grid-template-columns:minmax(0,1fr)}
+  .wad-meta{gap:10px}
+}

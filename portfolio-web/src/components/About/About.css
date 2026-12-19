@@ -45,11 +45,11 @@
 }
 
 .about-block + .about-block .about-tools-row {
-  gap: 8px;
+  gap: 4px;
 }
 
 .about-block + .about-block .about-tool-item {
-  width: 88px;
+  width: 82px;
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -185,11 +185,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px;
 }
 
 .about-tool-item {
-  width: 78px;
+  width: 82px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -243,7 +243,8 @@
 .about-devtools-content { min-width: 0; }
 .about-devtools-intro { margin: 0 0 22px; max-width: 68ch; color: var(--body); font-size: .95rem; line-height: 1.55; }
 .about-devtools-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.about-devtool { width: 78px; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; color: var(--ink); font-size: .8125rem; font-weight: 500; }
+.about-devtools-grid { gap: 4px; }
+.about-devtool { width: 82px; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; color: var(--ink); font-size: .8125rem; font-weight: 500; }
 .about-devtool-icon { display: grid; width: 60px; height: 60px; place-items: center; overflow: visible; border: 0; border-radius: 0; background: transparent; color: var(--ink); font-weight: 600; box-shadow: none; }
 .about-devtool-icon i { font-size: 52px; line-height: 1; }
 .about-devtool-icon i[class*="wordmark"] { font-size: 44px; }
@@ -351,11 +352,11 @@
   }
 
   .about-tools-row {
-    gap: 6px;
+    gap: 4px;
   }
 
   .about-tool-item {
-    width: 72px;
+    width: 76px;
   }
 
   .about-tool-icon {
@@ -380,8 +381,8 @@
 }
 
 @media (max-width: 560px) {
-  .about-devtools-grid { gap: 6px; }
-  .about-devtool { width: 72px; }
+  .about-devtools-grid { gap: 4px; }
+  .about-devtool { width: 76px; }
   .about-devtool-icon { width: 54px; height: 54px; }
 }
 
