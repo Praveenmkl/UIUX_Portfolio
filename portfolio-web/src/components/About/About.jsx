@@ -2,6 +2,13 @@ import { resolveAssetByKeyword } from "../../utils/assets.js";
 import AboutToolIcon from "./AboutToolIcon.jsx";
 import EducationCrest from "./EducationCrest.jsx";
 import "./About.css";
+import reactIcon from "../../assets/react.webp";
+import htmlIcon from "../../assets/html5.webp";
+import cssIcon from "../../assets/css3.webp";
+import javascriptIcon from "../../assets/javascript.webp";
+import nodeIcon from "../../assets/nodejs.webp";
+import expressIcon from "../../assets/express.webp";
+import nextIcon from "../../assets/nextjs.webp";
 
 const ABOUT_CONTENT = {
 
@@ -67,6 +74,13 @@ const DEVICON_CLASS = {
   "Java": "devicon-java-plain-wordmark colored",
 };
 const DEVICON_IMAGE = {
+  "React": reactIcon,
+  "JavaScript": javascriptIcon,
+  "HTML5": htmlIcon,
+  "CSS3": cssIcon,
+  "Node.js": nodeIcon,
+  "Express.js": expressIcon,
+  "Next.js": nextIcon,
   "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
   "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
   "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
