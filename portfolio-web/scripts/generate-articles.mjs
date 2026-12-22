@@ -1,6 +1,6 @@
 import { createClient } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const projectId = process.env.SANITY_PROJECT_ID || "qq29b577";
@@ -20,7 +20,6 @@ const query = `*[_type == "post" && defined(slug.current) && !(_id in path("draf
 
 const esc = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const imageUrl = (image, width = 1600) => image?.asset ? builder.image(image).width(width).auto("format").url() : "";
-const attrs = (value) => Object.entries(value).map(([key, val]) => `${key}="${esc(val)}"`).join(" ");
 
 function renderInline(children = [], markDefs = []) {
   return children.map((child) => {
@@ -81,6 +80,9 @@ function renderArticle(article) {
 
 const articles = await client.fetch(query);
 const template = await readFile(path.join(dist, "index.html"), "utf8");
+const articlesDirectory = path.join(dist, "articles");
+await rm(articlesDirectory, { recursive: true, force: true });
+await mkdir(articlesDirectory, { recursive: true });
 for (const article of articles) {
   if (!article.slug) continue;
   const rendered = renderArticle(article);
