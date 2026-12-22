@@ -4,6 +4,32 @@
   gap: 20px;
 }
 
+.articles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.article-card { overflow: hidden; padding: 0; border-radius: 22px; background: #fff; border: 1px solid rgba(12,12,14,.07); box-shadow: 0 18px 44px -28px rgba(12,12,14,.14); }
+.article-card:hover { transform: translateY(-2px); }
+.article-card-image { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; background: #f3f3f3; }
+.article-card-content { padding: clamp(20px, 2.5vw, 30px); }
+.article-title a { color: inherit; text-decoration: none; }
+.article-title a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.articles-message { min-height: 35vh; display: grid; place-items: center; color: var(--muted); }
+.article-back { display: inline-block; margin-bottom: 24px; color: var(--ink); font-size: .9rem; }
+.article-detail { max-width: 1050px; }
+.article-detail-header { max-width: 760px; margin: 0 auto 32px; }
+.article-detail-header .page-title { margin-top: 8px; }
+.article-cover { margin: 30px 0 0; }
+.article-cover img { display: block; width: 100%; max-height: 560px; object-fit: cover; border-radius: 20px; }
+.portable-text { max-width: 720px; margin-inline: auto; color: var(--body); font-size: 1.05rem; line-height: 1.85; overflow-wrap: anywhere; }
+.portable-text h2, .portable-text h3, .portable-text h4 { color: var(--ink); line-height: 1.3; margin: 2em 0 .7em; }
+.portable-text h2 { font-size: 1.6rem; }
+.portable-text h3 { font-size: 1.3rem; }
+.portable-text p { margin: 0 0 1.25em; }
+.portable-text ul { padding-left: 1.5em; margin: 0 0 1.3em; }
+.portable-text blockquote { margin: 1.5em 0; padding: .4em 0 .4em 1.2em; border-left: 4px solid var(--accent); color: var(--ink); }
+.portable-text a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.portable-text figure { margin: 2em 0; }
+.portable-text figure img { width: 100%; height: auto; border-radius: 16px; }
+.portable-text figcaption { margin-top: 8px; text-align: center; color: var(--muted); font-size: .85rem; }
+
 .article-card {
   padding: clamp(24px, 3vw, 34px);
   border-radius: 22px;
@@ -86,6 +112,7 @@
 }
 
 @media (max-width: 600px) {
+  .articles-grid { grid-template-columns: 1fr; gap: 16px; }
   .article-card {
     padding: 20px 18px;
     border-radius: 18px;

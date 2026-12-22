@@ -10,6 +10,7 @@ export const APP_ROUTES = {
 
 const VALID_ROUTES = new Set(Object.values(APP_ROUTES));
 const WORK_DETAIL_PREFIX = `${APP_ROUTES.WORK}/`;
+const ARTICLE_DETAIL_PREFIX = `${APP_ROUTES.ARTICLES}/`;
 
 const HASH_ALIAS_MAP = {
   home: APP_ROUTES.HOME,
@@ -28,6 +29,12 @@ export function extractWorkProjectId(routePath) {
   }
 
   const slug = routePath.slice(WORK_DETAIL_PREFIX.length);
+  return slug && !slug.includes("/") ? slug : null;
+}
+
+export function extractArticleSlug(routePath) {
+  if (!routePath?.startsWith(ARTICLE_DETAIL_PREFIX)) return null;
+  const slug = routePath.slice(ARTICLE_DETAIL_PREFIX.length);
   return slug && !slug.includes("/") ? slug : null;
 }
 
@@ -55,6 +62,8 @@ export function normalizeRoute(rawTarget) {
   if (extractWorkProjectId(normalizedPath)) {
     return normalizedPath;
   }
+
+  if (extractArticleSlug(normalizedPath)) return normalizedPath;
 
   return VALID_ROUTES.has(normalizedPath) ? normalizedPath : APP_ROUTES.HOME;
 }

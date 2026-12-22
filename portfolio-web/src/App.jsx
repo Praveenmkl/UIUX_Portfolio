@@ -11,6 +11,7 @@ import Preloader from "./components/Preloader/Preloader.jsx";
 import {
   APP_ROUTES,
   extractWorkProjectId,
+  extractArticleSlug,
   useAppRoute,
 } from "./utils/router.js";
 
@@ -44,6 +45,7 @@ export default function App() {
 
   const { activePath, navigate } = useAppRoute(ROUTE_TITLES, resolveRouteTitle);
   const projectId = extractWorkProjectId(activePath);
+  const articleSlug = extractArticleSlug(activePath);
   const activeProject = projectId
     ? WORK_PROJECTS.find((item) => item.id === projectId) ?? null
     : null;
@@ -60,7 +62,9 @@ export default function App() {
     [APP_ROUTES.CONTACT]: <Contact />,
   };
 
-  const activeView = activeProject ? (
+  const activeView = articleSlug ? (
+    <Articles slug={articleSlug} />
+  ) : activeProject ? (
     <WorkDetail project={activeProject} onNavigate={navigate} />
   ) : (
     routeViews[activePath] ?? (projectId ? workListView : routeViews[APP_ROUTES.HOME])
