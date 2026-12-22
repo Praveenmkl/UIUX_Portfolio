@@ -113,13 +113,13 @@ export default function Articles({ slug = null }) {
   if (slug) {
     const article = state.article;
     if (!article) {
-      return <section className="shell page-section articles-page"><div className="page-divider"/><StateMessage title="Article not found." action={<ArticleLink className="article-back" to="/articles">Back to Articles</ArticleLink>}/></section>;
+      return <section className="shell page-section articles-page"><div className="page-divider"/><StateMessage title="Article not found." action={<ArticleLink className="article-back" to="/articles"><span className="article-nav-arrow" aria-hidden="true">&#8592;</span>Back to Articles</ArticleLink>}/></section>;
     }
     const image = sanityImage(article.mainImage);
     return (
       <section className={`shell page-section article-detail${article.language === "si" ? " article-detail--sinhala" : ""}`}>
         <div className="page-divider" />
-        <ArticleLink className="article-back" to="/articles">← Back to Articles</ArticleLink>
+        <ArticleLink className="article-back" to="/articles"><span className="article-nav-arrow" aria-hidden="true">&#8592;</span>Back to Articles</ArticleLink>
         <article>
           <header className="article-detail-header">
             <ArticleMeta article={article} detailed />
@@ -157,7 +157,7 @@ export default function Articles({ slug = null }) {
                   <ArticleMeta article={article}/>
                   <h2 className="article-title"><ArticleLink to={`/articles/${article.slug}`}>{article.title || "Untitled article"}</ArticleLink></h2>
                   {article.excerpt && <p className="article-excerpt">{article.excerpt}</p>}
-                  <ArticleLink className="article-read-link" to={`/articles/${article.slug}`}>Read article <span aria-hidden="true">↗</span></ArticleLink>
+                  <ArticleLink className="article-read-link" to={`/articles/${article.slug}`}>Read article <span className="article-nav-arrow" aria-hidden="true">&#8594;</span></ArticleLink>
                 </div>
               </article>
             );
