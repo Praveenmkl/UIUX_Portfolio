@@ -9,6 +9,7 @@ import javascriptIcon from "../../assets/javascript.webp";
 import nodeIcon from "../../assets/nodejs.webp";
 import expressIcon from "../../assets/express.webp";
 import nextIcon from "../../assets/nextjs.webp";
+import aboutPortrait from "../../assets/praveen-about-portrait.webp";
 
 const ABOUT_CONTENT = {
 
@@ -114,6 +115,16 @@ export default function About() {
                 ))}
               </div>
             </div>
+            <figure className="about-portrait">
+              <img
+                className="about-portrait-img"
+                src={aboutPortrait}
+                alt="Praveen Kalansooriya"
+                width="1200"
+                height="1600"
+                fetchPriority="high"
+              />
+            </figure>
           </div>
         </section>
 
