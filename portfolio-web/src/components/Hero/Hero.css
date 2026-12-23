@@ -1,5 +1,5 @@
 .hero {
-  width: 90%;
+  width: 100%;
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(240px, 0.62fr);
@@ -17,9 +17,10 @@
 
 .hero-title {
   margin: 0;
-  font-size: clamp(2.15rem, 4vw, 3.8rem);
+  font-size: clamp(2.5rem, 3.9vw, 3.75rem);
+  font-weight: 500;
   line-height: 1.16;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -145,11 +146,16 @@
   .hero-visual-trigger { justify-items: center; }
 
   .hero-title {
-    font-size: clamp(1.6rem, 6.4vw, 2.6rem);
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
   }
+
 }
 
 @media (max-width: 520px) {
+  .hero-title {
+    font-size: clamp(1.5rem, 7vw, 2.375rem);
+  }
+
   .hero {
     gap: 18px;
     padding-top: 10px;

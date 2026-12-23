@@ -56,11 +56,17 @@ export default function Work({ onOpenProject }) {
       className="shell page-section work-section"
       aria-labelledby="work-heading"
     >
-      <h1 id="work-heading" className="sr-only">
-        Selected Work
-      </h1>
-
       <div className="page-divider" aria-hidden="true" />
+
+      <header className="work-intro">
+        <h1 id="work-heading" className="work-page-title">
+          Selected Work
+        </h1>
+        <p className="work-page-description">
+          A selection of UI designs and UX case studies focused on creating
+          thoughtful, user-centered digital experiences.
+        </p>
+      </header>
 
       <WorkFilters
         filters={WORK_FILTERS}

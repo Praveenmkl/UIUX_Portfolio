@@ -143,7 +143,9 @@ export default function Articles({ slug = null }) {
         <p className="page-lead">Sharing ideas on UX and UI design, design thinking, and the lessons learned along the way.</p>
       </header>
       {!state.articles.length ? (
-        <StateMessage title="No articles yet." copy="New design notes will appear here when they’re published."/>
+        <div className="article-list-empty">
+          <StateMessage title="No articles yet." copy="New design notes will appear here when they’re published."/>
+        </div>
       ) : (
         <div className="articles-grid">
           {state.articles.map((article) => {

@@ -1,0 +1,87 @@
+# Portfolio Visual QA Report
+
+- Run: 2026-12-22T20:51:55.059Z
+- Browser: chrome.exe (Playwright Chromium driver)
+- Viewports: 375px, 390px, 430px, 768px, 1024px, 1440px, 1920px
+- Screenshots: 49 saved in qa-output\visual
+- Routes/pages: home, about, work, project-wadakaru, project-powerfit, articles, contact
+- Published articles discovered from the live listing: none
+- Console error events: 147 (21 unique messages)
+- Issues: 1
+
+## Browser console errors
+- (1 events) about @ 375px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 390px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 430px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 768px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 1024px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 1440px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (1 events) about @ 1920px: Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority at img at figure at div at section at div at section at About at main at div at App (http://127.0.0.1:4173/src/App.jsx:43:45)
+- (10 events) articles @ 375px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 375px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 390px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 390px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 430px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 430px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 768px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 768px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 1024px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 1024px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 1440px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 1440px: Failed to load resource: net::ERR_FAILED
+- (10 events) articles @ 1920px: Access to fetch at '[external URL]' from origin 'http://127.0.0.1:4173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+- (10 events) articles @ 1920px: Failed to load resource: net::ERR_FAILED
+
+## Issues
+- articles @ all (content): No published article links were available to test; no article slug was invented.
+
+## Captures
+- home (/) @ 375px — home-375px.png
+- home (/) @ 390px — home-390px.png
+- home (/) @ 430px — home-430px.png
+- home (/) @ 768px — home-768px.png
+- home (/) @ 1024px — home-1024px.png
+- home (/) @ 1440px — home-1440px.png
+- home (/) @ 1920px — home-1920px.png
+- about (/about) @ 375px — about-375px.png
+- about (/about) @ 390px — about-390px.png
+- about (/about) @ 430px — about-430px.png
+- about (/about) @ 768px — about-768px.png
+- about (/about) @ 1024px — about-1024px.png
+- about (/about) @ 1440px — about-1440px.png
+- about (/about) @ 1920px — about-1920px.png
+- work (/work) @ 375px — work-375px.png
+- work (/work) @ 390px — work-390px.png
+- work (/work) @ 430px — work-430px.png
+- work (/work) @ 768px — work-768px.png
+- work (/work) @ 1024px — work-1024px.png
+- work (/work) @ 1440px — work-1440px.png
+- work (/work) @ 1920px — work-1920px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 375px — project-wadakaru-375px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 390px — project-wadakaru-390px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 430px — project-wadakaru-430px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 768px — project-wadakaru-768px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 1024px — project-wadakaru-1024px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 1440px — project-wadakaru-1440px.png
+- project-wadakaru (/work/wadakaru-home-services) @ 1920px — project-wadakaru-1920px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 375px — project-powerfit-375px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 390px — project-powerfit-390px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 430px — project-powerfit-430px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 768px — project-powerfit-768px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 1024px — project-powerfit-1024px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 1440px — project-powerfit-1440px.png
+- project-powerfit (/work/powerfit-fitness-app) @ 1920px — project-powerfit-1920px.png
+- articles (/articles) @ 375px — articles-375px.png
+- articles (/articles) @ 390px — articles-390px.png
+- articles (/articles) @ 430px — articles-430px.png
+- articles (/articles) @ 768px — articles-768px.png
+- articles (/articles) @ 1024px — articles-1024px.png
+- articles (/articles) @ 1440px — articles-1440px.png
+- articles (/articles) @ 1920px — articles-1920px.png
+- contact (/contact) @ 375px — contact-375px.png
+- contact (/contact) @ 390px — contact-390px.png
+- contact (/contact) @ 430px — contact-430px.png
+- contact (/contact) @ 768px — contact-768px.png
+- contact (/contact) @ 1024px — contact-1024px.png
+- contact (/contact) @ 1440px — contact-1440px.png
+- contact (/contact) @ 1920px — contact-1920px.png

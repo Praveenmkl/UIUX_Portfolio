@@ -9,7 +9,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   padding: clamp(12px, 1.1vw, 15px) clamp(18px, 1.9vw, 28px) clamp(12px, 1.1vw, 15px) clamp(22px, 2.5vw, 36px);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
@@ -34,7 +34,7 @@
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   padding: 2px 6px 2px 0;
   color: var(--ink);
   text-decoration: none;
@@ -51,6 +51,7 @@
 .brand-divider {
   width: 1px;
   height: 28px;
+  margin-inline: 2px;
   background: var(--line);
   flex-shrink: 0;
 }

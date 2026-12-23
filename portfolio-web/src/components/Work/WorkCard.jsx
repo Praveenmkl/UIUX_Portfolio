@@ -57,6 +57,7 @@ export default function WorkCard({ project, onOpenProject }) {
           </a>
         </h2>
         <p className="work-card-subtitle">{project.subtitle}</p>
+        <p className="work-card-category">{project.category}</p>
       </div>
     </article>
   );

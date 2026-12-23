@@ -45,7 +45,7 @@ body::-webkit-scrollbar {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(24px, 8.5vw, 168px);
+  padding-inline: var(--page-gutter);
 }
 
 .btn-pill {
@@ -58,7 +58,7 @@ body::-webkit-scrollbar {
   color: #111111;
   text-decoration: none;
   font-family: inherit;
-  font-size: clamp(12.5px, 0.95vw, 13.5px);
+  font-size: var(--font-button);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -101,9 +101,9 @@ textarea:focus-visible {
 }
 
 .page-section {
-  width: 90%;
+  width: 100%;
   padding-top: clamp(22px, 3vw, 40px);
-  padding-bottom: clamp(56px, 8vh, 108px);
+  padding-bottom: var(--section-space);
 }
 
 .page-section--empty {
@@ -136,8 +136,8 @@ textarea:focus-visible {
 
 .page-empty-title {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 500;
+  font-size: var(--font-page-title);
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -159,7 +159,7 @@ textarea:focus-visible {
 
 .page-header {
   max-width: 720px;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  margin-bottom: var(--space-heading-content);
 }
 
 .page-eyebrow {
@@ -173,7 +173,7 @@ textarea:focus-visible {
 
 .page-title {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: var(--font-page-title);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
@@ -181,8 +181,8 @@ textarea:focus-visible {
 }
 
 .page-lead {
-  margin: 14px 0 0;
-  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  margin: var(--space-heading-copy) 0 0;
+  font-size: var(--font-intro);
   line-height: 1.72;
   color: var(--body);
 }
@@ -191,7 +191,7 @@ textarea:focus-visible {
   .page-section {
     width: 100%;
     padding-top: 20px;
-    padding-bottom: 64px;
+    padding-bottom: clamp(56px, 8vw, 72px);
   }
 
   .page-divider {
@@ -206,8 +206,8 @@ textarea:focus-visible {
 }
 
 @media (max-width: 400px) {
-  .shell {
-    padding-inline: 16px;
+  :root {
+    --page-gutter: 20px;
   }
 }
 
