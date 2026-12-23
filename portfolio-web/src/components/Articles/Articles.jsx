@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PortableText } from "@portabletext/react";
 import {
   publishedArticlesQuery,
@@ -44,13 +44,38 @@ function formatDate(value, language = "en") {
   }).format(date);
 }
 
+function getSanityImageDimensions(value) {
+  const assetRef = value?.asset?._ref;
+  const dimensions = assetRef?.match(/-(\d+)x(\d+)-/);
+  return dimensions ? { width: Number(dimensions[1]), height: Number(dimensions[2]) } : {};
+}
+
 function PortableImage({ value }) {
   const image = sanityImage(value);
+  const dimensions = getSanityImageDimensions(value);
+  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+
   if (!image) return null;
+
   return (
-    <figure>
-      <img src={image.width(1400).url()} alt={value.alt || ""} loading="lazy" />
+    <figure className="portable-image">
+      <button className="portable-image-open" type="button" onClick={() => setIsOpen(true)} aria-label={`Enlarge image${value.alt ? `: ${value.alt}` : ""}`}>
+        <img src={image.width(1400).url()} alt={value.alt || ""} loading="lazy" {...dimensions} />
+      </button>
       {value.caption && <figcaption>{value.caption}</figcaption>}
+      <dialog className="portable-image-dialog" ref={dialogRef} aria-label={value.alt || value.caption || "Enlarged article image"} onClose={() => setIsOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
+        <button className="portable-image-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close enlarged image">Close</button>
+        <img src={image.width(2000).url()} alt={value.alt || ""} {...dimensions} />
+        {value.caption && <p>{value.caption}</p>}
+      </dialog>
     </figure>
   );
 }
@@ -97,6 +122,54 @@ function StateMessage({ title, copy, action }) {
 
 export default function Articles({ slug = null }) {
   const state = useArticles(slug);
+  const articleRef = useRef(null);
+  const headerRef = useRef(null);
+  const statusRef = useRef(null);
+
+  useEffect(() => {
+    const article = articleRef.current;
+    const header = headerRef.current;
+    const status = statusRef.current;
+    if (!slug || state.status !== "ready" || !article || !header || !status) return;
+
+    let frame = 0;
+    let visible = false;
+    const progressFill = status.querySelector(".article-status-track span");
+    const progressValue = status.querySelector(".article-status-percent");
+    const progressBar = status.querySelector(".article-status-track");
+    const update = () => {
+      frame = 0;
+      const rect = article.getBoundingClientRect();
+      const nav = document.querySelector(".site-header");
+      const navBottom = nav?.getBoundingClientRect().bottom ?? 0;
+      status.style.top = `${navBottom}px`;
+      const start = rect.top + window.scrollY;
+      const distance = Math.max(0, rect.height - window.innerHeight);
+      const progress = distance ? Math.min(1, Math.max(0, (window.scrollY - start) / distance)) : (window.scrollY >= start ? 1 : 0);
+      const percentage = Math.round(progress * 100);
+      progressFill.style.transform = `scaleX(${progress})`;
+      progressValue.textContent = `${percentage}%`;
+      progressBar.setAttribute("aria-valuenow", String(percentage));
+      const shouldShow = header.getBoundingClientRect().bottom <= navBottom;
+      if (shouldShow !== visible) {
+        visible = shouldShow;
+        status.classList.toggle("is-visible", visible);
+        status.setAttribute("aria-hidden", String(!visible));
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
+    observer?.observe(article);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [slug, state.status, state.article]);
 
   useEffect(() => {
     if (!slug || !state.article) return;
@@ -116,17 +189,26 @@ export default function Articles({ slug = null }) {
       return <section className="shell page-section articles-page"><div className="page-divider"/><StateMessage title="Article not found." action={<ArticleLink className="article-back" to="/articles"><span className="article-nav-arrow" aria-hidden="true">&#8592;</span>Back to Articles</ArticleLink>}/></section>;
     }
     const image = sanityImage(article.mainImage);
+    const coverDimensions = getSanityImageDimensions(article.mainImage);
     return (
       <section className={`shell page-section article-detail${article.language === "si" ? " article-detail--sinhala" : ""}`}>
         <div className="page-divider" />
+        <div className="article-status" ref={statusRef} aria-hidden="true">
+          <div className="article-status-row">
+            <span className="article-status-title" title={article.title}>{article.title || "Untitled article"}</span>
+            <span className="article-status-label">Article progress</span>
+            <span className="article-status-percent">0%</span>
+          </div>
+          <div className="article-status-track" role="progressbar" aria-label="Article scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span /></div>
+        </div>
         <ArticleLink className="article-back" to="/articles"><span className="article-nav-arrow" aria-hidden="true">&#8592;</span>Back to Articles</ArticleLink>
-        <article>
-          <header className="article-detail-header">
+        <article ref={articleRef}>
+          <header className="article-detail-header" ref={headerRef}>
             <ArticleMeta article={article} detailed />
             <h1 className="article-detail-title">{article.title || "Untitled article"}</h1>
             {article.excerpt && <p className="article-detail-lead">{article.excerpt}</p>}
             {article.author?.name && <p className="article-author">By {article.author.name}</p>}
-            {image && <figure className="article-cover"><img src={image.width(1600).url()} alt={article.mainImage.alt || article.title || ""} fetchPriority="high"/>{article.mainImage.caption && <figcaption>{article.mainImage.caption}</figcaption>}</figure>}
+            {image && <figure className="article-cover"><img src={image.width(1600).url()} alt={article.mainImage.alt || article.title || ""} fetchPriority="high" {...coverDimensions}/>{article.mainImage.caption && <figcaption>{article.mainImage.caption}</figcaption>}</figure>}
           </header>
           <div className="portable-text"><PortableText value={article.body || []} components={portableComponents}/></div>
         </article>
