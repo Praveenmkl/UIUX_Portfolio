@@ -80,7 +80,7 @@ function ArticleMeta({ article, detailed = false }) {
         <span className="article-category" key={category}>{category}</span>
       ))}
       {date && <time className="article-date" dateTime={article.publishedAt}>{date}</time>}
-      {minutes > 0 && <span className="article-readtime">{minutes} min read</span>}
+      {minutes > 0 && <span className="article-readtime">{detailed && article.categories?.filter(Boolean).length ? <span className="article-meta-separator" aria-hidden="true">·</span> : null}{minutes} min read</span>}
     </div>
   );
 }
