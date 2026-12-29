@@ -107,6 +107,7 @@
 }
 
 .about-heading--lead {
+  scroll-margin-top: 112px;
   margin-bottom: 14px;
   font-size: clamp(2.125rem, 3.34vw, 3rem);
   font-weight: 500;
@@ -169,6 +170,35 @@
   font-size: 1rem;
   line-height: 1.7;
   color: var(--body);
+}
+
+.about-signoff {
+  margin-top: 28px;
+}
+
+.about-signature {
+  display: block;
+  width: 160px;
+  height: auto;
+  margin: 0 0 12px;
+  mix-blend-mode: difference;
+}
+
+.about-signoff-name,
+.about-signoff-role {
+  margin: 0;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.about-signoff-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.about-signoff-role {
+  color: var(--muted);
 }
 
 .about-skills-list {
@@ -354,6 +384,10 @@
 }
 
 @media (max-width: 560px) {
+  .about-signature {
+    width: 120px;
+  }
+
   .about-stack {
     gap: 32px;
   }

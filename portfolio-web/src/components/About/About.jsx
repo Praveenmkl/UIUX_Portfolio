@@ -10,6 +10,7 @@ import nodeIcon from "../../assets/nodejs.webp";
 import expressIcon from "../../assets/express.webp";
 import nextIcon from "../../assets/nextjs.webp";
 import aboutPortrait from "../../assets/praveen-about-portrait.webp";
+import signature from "../../assets/signature.webp";
 
 const ABOUT_CONTENT = {
 
@@ -113,6 +114,11 @@ export default function About() {
                     {paragraph}
                   </p>
                 ))}
+              </div>
+              <div className="about-signoff">
+                <img className="about-signature" src={signature} alt="Praveen Kalansooriya signature" />
+                <p className="about-signoff-name">Praveen Kalansooriya</p>
+                <p className="about-signoff-role">UI/UX Design Intern</p>
               </div>
             </div>
             <figure className="about-portrait">
